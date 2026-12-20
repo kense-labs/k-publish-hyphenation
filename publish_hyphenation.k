@@ -1,7 +1,7 @@
 namespace publish_hyphenation;
 
 import std;
-import .internal.core;
+import .internal.publish_hyphenation_core;
 
 struct HyphenResult {
     ok:          bool = false,
@@ -21,7 +21,7 @@ fn hyphenate(word: const u8[:], left_min: i64, right_min: i64) -> HyphenResult {
         return HyphenResult { ok: false, rc: 1, .. };
     }
     for i in 0..word.len {
-        if !core::is_alpha(word[i]) {
+        if !publish_hyphenation_core::is_alpha(word[i]) {
             return HyphenResult { ok: false, rc: 1, .. };
         }
     }
@@ -32,7 +32,7 @@ fn hyphenate(word: const u8[:], left_min: i64, right_min: i64) -> HyphenResult {
     var first_b: i64 = -1;
     var i = left_min;
     while i <= word.len - right_min {
-        if core::is_vowel(word[i - 1]) && !core::is_vowel(word[i]) {
+        if publish_hyphenation_core::is_vowel(word[i - 1]) && !publish_hyphenation_core::is_vowel(word[i]) {
             if first_b < 0 { first_b = i; }
             cnt += 1;
             i += 2;

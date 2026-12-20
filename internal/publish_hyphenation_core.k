@@ -1,4 +1,4 @@
-namespace core;
+namespace publish_hyphenation_core;
 
 import std;
 
