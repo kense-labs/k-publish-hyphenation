@@ -1,0 +1,8 @@
+{
+  "scope": "排版断行音节切分器，基于元音-辅音音节边界规则并强制左右最小保留字长 (left_min >= 2, right_min >= 2)，拒绝非字母词。",
+  "domain": "长短英文单词、非字母非法词与最小保留边界共 16 组断行切分验证。",
+  "mutant": [
+    "        if core::is_vowel(word[i - 1]) && !core::is_vowel(word[i]) {",
+    "        if true {"
+  ]
+}
