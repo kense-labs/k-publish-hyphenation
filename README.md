@@ -1,6 +1,6 @@
 # k-publish-hyphenation
 
-K1949 · 排版断行字典 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1949 · 排版断行字典 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 排版断行音节切分器，基于元音-辅音音节边界规则并强制左右最小保留字长 (left_min >= 2, right_min >= 2)，拒绝非字母词。
 
@@ -11,7 +11,7 @@ K1949 · 排版断行字典 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import publish_hyphenation;`：
 
 ```sh
-k add kense-labs/k-publish-hyphenation --version "^0.1.0"
+k add kense-labs/k-publish-hyphenation --version "^0.1.1"
 k lock
 k audit
 ```

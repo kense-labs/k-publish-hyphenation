@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `50f7a0c7817c11d11bd002674e9323ccb9314410`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `63ba9f870414189a4afc82a4334216692b8f1a29`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为排版断行音节切分器，基于元音-辅音音节边界规则并强制左右最小保留字长 (left_min >= 2, right_min >= 2)，拒绝非字母词。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 6 个，为假的有 10 个。
 - 输入边界为长短英文单词、非字母非法词与最小保留边界共 16 组断行切分验证。
-- 契约文件 SHA-256 为 `947f69875d1c36b34105ba70510c819f8c45dc8590908c92ac56375b790e113b`。
+- 契约文件 SHA-256 为 `8fc672af7c31918747a56c2a7593999f41eaa5280e91757a0c4747a4d0079c4b`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if core::is_vowel(word[i - 1]) && !core::is_vowel(word[i]) {` 改为 `        if true {` 后，第 7 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if publish_hyphenation_core::is_vowel(word[i - 1]) && !publish_hyphenation_core::is_vowel(word[i]) {` 改为 `        if true {` 后，第 7 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
