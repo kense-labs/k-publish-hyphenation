@@ -10,13 +10,13 @@ struct HyphenResult {
     first_break: i64  = -1,
 }
 
-fn hyphenation_diagnostic(rc: i64) -> const u8[:] {
+inline fn hyphenation_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_or_non_alpha_word"; }
     return "invalid_hyphen_margins";
 }
 
-fn hyphenate(word: const u8[:], left_min: i64, right_min: i64) -> HyphenResult {
+inline fn hyphenate(word: const u8[:], left_min: i64, right_min: i64) -> HyphenResult {
     if word.len == 0 {
         return HyphenResult { ok: false, rc: 1, .. };
     }
